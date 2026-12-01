@@ -48,6 +48,7 @@ export default class AdminLayoutComponent {
     { path: '/admin', label: 'Dashboard', icon: Icons.LayoutDashboard, exact: true, id: 'dashboard' },
     { path: '/admin/soci', label: 'Soci', icon: Icons.IdCard, exact: false, id: 'soci' },
     { path: '/admin/interessati', label: 'Interessati', icon: Icons.Contact, exact: false, id: 'interessati' },
+    { path: '/admin/richieste', label: 'Richieste', icon: Icons.Send, exact: false, id: 'richieste' },
     { path: '/admin/eventi', label: 'Eventi', icon: Icons.CalendarDays, exact: false, id: 'eventi' },
     { path: '/admin/progetti', label: 'Progetti', icon: Icons.FolderKanban, exact: false, id: 'progetti' },
   ];

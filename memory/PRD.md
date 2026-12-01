@@ -83,6 +83,12 @@ Navbar Home/Eventi/Progetti/Chi siamo/5x1000/Accesso(Login, Registrazione socio)
 - Home: rimossi importi iscrizione/quota; sezione tesseramento ora invita a inviare una richiesta (3 passaggi). Importi restano visibili solo in /diventa-socio (e nell'email di benvenuto).
 - Statuto: il PDF firmato (con verbale e nomi dei soci) è stato sostituito da un PDF impaginato generato dal testo integrale (Art. 1–23) trascritto dalla scansione, con correzioni dei soli refusi OCR; nessun nome di persona. Sorgente /app/docs/statuto/STATUTO.md, generatore /app/docs/statuto/build_statuto_pdf.py, output frontend/public/docs/statuto-aspcmt-giguiya.pdf (stesso nome, link invariati).
 
+## Update 2026-12-01 (quote reali, modulo domande in Home)
+- Quote reali: iscrizione 5 €, quota annuale 60 € (frontend config + backend *_FEE_LABEL). Visibili in /diventa-socio, area socio (con "Importo da versare") e admin; NON in Home.
+- Home: sezione tesseramento con modulo "Chiedi informazioni" (POST /api/inquiries, honeypot, max 5/ora per IP, salvataggio in db.inquiries, email a ADMIN_EMAIL con reply-to del mittente). Admin → Richieste (GET /api/admin/inquiries).
+- Fix dal report di test: ri-registrazione staff non verificato aggiorna password e invalida i vecchi link; tzdata aggiunto a requirements-render.txt (Windows).
+- Findings aperti (report .emergent/testing/reports/iteration_1): logout non revoca token, vecchi link reset restano validi, seed owner non verificato, capacità eventi non atomica, eventi di esempio pubblicati su DB vuoto, login Safari (cookie terze parti), email localhost bloccate dal guard HTTPS, lockout per IP+email, fallback email Emergent su Render.
+
 ## Backlog
 - P0: Cliente: configurare Resend (dominio giguiya.it su Aruba + chiave su Render) e fare Save to GitHub.
 - P0: Ricevere dal cliente gli importi reali di iscrizione e quota annuale (ora "xx").

@@ -106,6 +106,13 @@ async def admin_register(data: AdminRegisterIn):
                 "first_name": data.first_name.strip(), "last_name": data.last_name.strip(), "phone": None,
                 "password_hash": hash_password(data.password), "created_at": utcnow()}
         await get_db().users.insert_one(dict(user))
+    else:
+        update = {"first_name": data.first_name.strip(), "last_name": data.last_name.strip(),
+                  "password_hash": hash_password(data.password)}
+        await get_db().users.update_one({"id": user["id"]}, {"$set": update})
+        await get_db().auth_tokens.update_many({"user_id": user["id"], "purpose": "verify_email", "used_at": None},
+                                               {"$set": {"used_at": utcnow()}})
+        user.update(update)
     raw = await issue_token(user["id"], "verify_email", hours=48)
     subject, html = tpl.admin_verification(user["first_name"], raw)
     sent = await try_send_email(to=email, subject=subject, html=html)

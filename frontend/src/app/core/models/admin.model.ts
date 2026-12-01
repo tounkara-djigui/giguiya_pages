@@ -10,6 +10,15 @@ export interface AdminStats {
   current_year: number;
 }
 
+export interface Inquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  message: string;
+  created_at: string;
+}
+
 export interface StaffMember {
   id: string;
   email: string;

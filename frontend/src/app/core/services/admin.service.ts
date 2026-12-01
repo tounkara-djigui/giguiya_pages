@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_URL } from '../config';
-import { AdminStats, Contact, StaffMember } from '../models/admin.model';
+import { AdminStats, Contact, Inquiry, StaffMember } from '../models/admin.model';
 import { Booking, EventInput, EventItem } from '../models/event.model';
 import { Member, MemberUpdate } from '../models/member.model';
 import { Project, ProjectInput } from '../models/project.model';
@@ -84,6 +84,10 @@ export class AdminService {
 
   staff() {
     return this.http.get<StaffMember[]>(`${this.base}/staff`);
+  }
+
+  inquiries() {
+    return this.http.get<Inquiry[]>(`${this.base}/inquiries`);
   }
 
   staffAction(id: string, action: 'approve' | 'revoke') {

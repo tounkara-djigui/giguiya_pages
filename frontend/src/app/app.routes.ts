@@ -29,6 +29,7 @@ export const routes: Routes = [
       { path: '', loadComponent: () => import('./features/admin/dashboard/admin-dashboard.page'), title: 'Dashboard · Admin Giguiya' },
       { path: 'soci', loadComponent: () => import('./features/admin/members/admin-members.page'), title: 'Soci · Admin Giguiya' },
       { path: 'interessati', loadComponent: () => import('./features/admin/contacts/admin-contacts.page'), title: 'Interessati · Admin Giguiya' },
+      { path: 'richieste', loadComponent: () => import('./features/admin/inquiries/admin-inquiries.page'), title: 'Richieste · Admin Giguiya' },
       { path: 'eventi', loadComponent: () => import('./features/admin/events/admin-events.page'), title: 'Eventi · Admin Giguiya' },
       { path: 'progetti', loadComponent: () => import('./features/admin/projects/admin-projects.page'), title: 'Progetti · Admin Giguiya' },
       { path: 'staff', canActivate: [superAdminGuard], loadComponent: () => import('./features/admin/staff/admin-staff.page'), title: 'Staff · Admin Giguiya' },
