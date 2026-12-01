@@ -267,31 +267,12 @@
 
 .mem-copy { position: relative; }
 
-.steps {
+.inq {
   position: relative;
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 20px 24px;
+  padding: 28px;
   border-radius: var(--radius);
   border: 1px solid var(--gold-border);
   background: var(--bg-root);
-  color: var(--text);
-}
-
-.step-n {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  line-height: 1;
-  color: var(--gold);
 }
 
 .five { border-top: 1px solid var(--gold-border); }

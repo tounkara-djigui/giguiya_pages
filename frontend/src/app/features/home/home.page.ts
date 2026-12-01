@@ -11,10 +11,11 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { Icons } from '../../shared/icons';
 import { ItDatePipe } from '../../shared/pipes/it-date.pipe';
 import { MediaUrlPipe } from '../../shared/pipes/media-url.pipe';
+import { InquiryFormComponent } from './inquiry-form.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, LucideAngularModule, EventCardComponent, RevealDirective, ItDatePipe, MediaUrlPipe],
+  imports: [RouterLink, LucideAngularModule, EventCardComponent, RevealDirective, ItDatePipe, MediaUrlPipe, InquiryFormComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })

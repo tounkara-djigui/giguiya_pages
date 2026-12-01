@@ -104,6 +104,17 @@ def staff_approved(first_name: str) -> tuple[str, str]:
     return "Il tuo account Giguiya è stato approvato", _layout("Account approvato", body)
 
 
+def inquiry_received(name: str, email: str, phone: str | None, message: str) -> tuple[str, str]:
+    contact = escape(email) + (f" · {escape(phone)}" if phone else "")
+    body = (
+        "<p>Nuova richiesta di informazioni dal sito:</p>"
+        f"<p><strong style=\"color:#F3E5AB\">{escape(name)}</strong><br>{contact}</p>"
+        f"<p style=\"white-space:pre-line;border-left:3px solid #D4A03C;padding-left:12px\">{escape(message)}</p>"
+        "<p>Rispondi direttamente a questa email per scrivere alla persona.</p>"
+    )
+    return f"Richiesta informazioni dal sito: {name}", _layout("Nuova richiesta di informazioni", body)
+
+
 def password_reset(first_name: str, token: str) -> tuple[str, str]:
     url = f"{settings.FRONTEND_URL}/accesso/imposta-password?token={token}"
     body = (

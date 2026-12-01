@@ -32,6 +32,7 @@
           } @else {
             <div class="big warn" data-testid="member-standing-status"><lucide-icon [img]="i.Hourglass" [size]="28" /> Non in regola</div>
             <p class="muted">Risultano pagamenti da regolarizzare. Puoi saldarli direttamente presso l'associazione.</p>
+            <p class="due mt-2" data-testid="member-amount-due">Importo da versare: <strong>{{ due(m) }} €</strong></p>
           }
           <div class="checks mt-3">
             <div class="check">

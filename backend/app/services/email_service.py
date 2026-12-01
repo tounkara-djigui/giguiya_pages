@@ -107,13 +107,13 @@ def _assert_safe_email(subject: str, html: str) -> None:
         _check_anchor(href, text)
 
 
-def _smtp_send(to: str, subject: str, html: str) -> None:
+def _smtp_send(to: str, subject: str, html: str, reply_to: str | None = None) -> None:
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = formataddr((settings.EMAIL_FROM_NAME, settings.SMTP_FROM))
     msg["To"] = to
-    if settings.EMAIL_REPLY_TO:
-        msg["Reply-To"] = settings.EMAIL_REPLY_TO
+    if reply_to or settings.EMAIL_REPLY_TO:
+        msg["Reply-To"] = reply_to or settings.EMAIL_REPLY_TO
     msg.set_content("Apri questa email con un programma che supporta HTML.")
     msg.add_alternative(html, subtype="html")
     if settings.SMTP_PORT == 465:
@@ -126,11 +126,11 @@ def _smtp_send(to: str, subject: str, html: str) -> None:
         server.send_message(msg)
 
 
-async def _resend_send(to: str, subject: str, html: str) -> str | None:
+async def _resend_send(to: str, subject: str, html: str, reply_to: str | None = None) -> str | None:
     payload = {"from": formataddr((settings.EMAIL_FROM_NAME, settings.EMAIL_FROM or settings.EMAIL_REPLY_TO)), "to": [to],
                "subject": subject, "html": html}
-    if settings.EMAIL_REPLY_TO:
-        payload["reply_to"] = settings.EMAIL_REPLY_TO
+    if reply_to or settings.EMAIL_REPLY_TO:
+        payload["reply_to"] = reply_to or settings.EMAIL_REPLY_TO
     headers = {"Authorization": f"Bearer {settings.RESEND_API_KEY}", "User-Agent": "giguiya-api/1.0"}
     try:
         async with httpx.AsyncClient(timeout=15) as client:
@@ -146,13 +146,13 @@ async def _resend_send(to: str, subject: str, html: str) -> str | None:
     return resp.json().get("id")
 
 
-async def send_email(*, to: str, subject: str, html: str) -> str | None:
+async def send_email(*, to: str, subject: str, html: str, reply_to: str | None = None) -> str | None:
     _assert_safe_email(subject, html)
     if settings.RESEND_API_KEY:
-        return await _resend_send(to, subject, html)
+        return await _resend_send(to, subject, html, reply_to)
     if settings.SMTP_HOST:
         try:
-            await asyncio.to_thread(_smtp_send, to, subject, html)
+            await asyncio.to_thread(_smtp_send, to, subject, html, reply_to)
         except (smtplib.SMTPException, OSError) as e:
             logger.error(f"SMTP send failed: {e}")
             raise HTTPException(status_code=502, detail="Invio email non riuscito")
@@ -187,10 +187,10 @@ async def send_email(*, to: str, subject: str, html: str) -> str | None:
         raise HTTPException(status_code=500, detail="Invio email non riuscito")
 
 
-async def try_send_email(*, to: str, subject: str, html: str) -> bool:
+async def try_send_email(*, to: str, subject: str, html: str, reply_to: str | None = None) -> bool:
     for attempt in range(2):
         try:
-            await send_email(to=to, subject=subject, html=html)
+            await send_email(to=to, subject=subject, html=html, reply_to=reply_to)
             return True
         except HTTPException as e:
             if e.status_code != 429 or attempt:

@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { MemberDashboard } from '../../core/models/member.model';
+import { Member, MemberDashboard } from '../../core/models/member.model';
 import { AuthService } from '../../core/services/auth.service';
 import { MemberService } from '../../core/services/member.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -25,6 +25,10 @@ export default class MemberDashboardPage implements OnInit {
   protected data = signal<MemberDashboard | null>(null);
   protected error = signal('');
   protected pwdLoading = signal(false);
+
+  due(m: Member): number {
+    return (m.enrollment_paid ? 0 : Number(m.enrollment_fee) || 0) + (m.current_year_paid ? 0 : Number(m.annual_fee) || 0);
+  }
   protected pwdForm = this.fb.nonNullable.group({
     current: ['', Validators.required],
     next: ['', [Validators.required, Validators.minLength(8)]],

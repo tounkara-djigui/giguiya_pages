@@ -12,7 +12,7 @@ export const SITE = {
   phoneHref: '+393201550017',
   address: 'Corso Casale 97, Torino',
   fiscalCode: '97886490016',
-  enrollmentFee: 'xx',
-  annualFee: 'xx',
+  enrollmentFee: '5',
+  annualFee: '60',
   adminDomain: 'giguiya.it',
 };

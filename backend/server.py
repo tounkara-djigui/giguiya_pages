@@ -8,7 +8,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.core.database import client, init_indexes
-from app.routers import admin, auth, events, files, members, projects
+from app.routers import admin, auth, events, files, inquiries, members, projects
 from app.seed import seed
 from app.services.storage_service import init_storage
 
@@ -57,7 +57,7 @@ async def health():
     return {"status": "ok"}
 
 
-for module in (auth, members, events, projects, admin, files):
+for module in (auth, members, events, projects, admin, files, inquiries):
     api.include_router(module.router)
 
 app.include_router(api)

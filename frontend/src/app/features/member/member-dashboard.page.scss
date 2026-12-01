@@ -55,6 +55,8 @@
   &.ok { color: var(--ok-text); }
   &.warn { color: var(--warn-text); }
 }
+.due { color: var(--text); }
+.due strong { color: var(--gold-light); font-size: 1.15rem; }
 
 .checks { display: grid; gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; }
 .check { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--bg-card); }
