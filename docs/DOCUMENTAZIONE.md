@@ -572,7 +572,7 @@ git push origin main
 | Menu e fondo pagina | `frontend/src/app/shared/components/navbar`, `footer` |
 | Colori e font | `frontend/src/styles/_tokens.scss` |
 | Immagini fisse | `frontend/public/images/`, nello stesso formato e con lo stesso nome |
-| Statuto PDF | `frontend/public/docs/statuto-aspcmt-giguiya.pdf` |
+| Statuto PDF | testo in `docs/statuto/STATUTO.md`, poi rigenerare con `python docs/statuto/build_statuto_pdf.py`. Il risultato va in `frontend/public/docs/statuto-aspcmt-giguiya.pdf` |
 | Testi delle email | `backend/app/services/email_templates.py` |
 | Eventi e progetti | dall'area **admin** del sito, senza modificare il codice |
 

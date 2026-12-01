@@ -79,6 +79,10 @@ Navbar Home/Eventi/Progetti/Chi siamo/5x1000/Accesso(Login, Registrazione socio)
 - Tema chiaro/scuro per visitatori (ThemeService, localStorage giguiya-theme, script anti-flash in index.html); colori hardcoded convertiti in variabili; zone su foto mantengono testo chiaro.
 - Documentazione aggiornata a v1.1 (PDF rigenerato). Testing iteration_4: backend 33/33, frontend ok dopo fix contrasto foto, guard staff, navbar mobile, tastiera lightbox.
 
+## Update 2026-12-01 (home senza quote, nuovo statuto PDF)
+- Home: rimossi importi iscrizione/quota; sezione tesseramento ora invita a inviare una richiesta (3 passaggi). Importi restano visibili solo in /diventa-socio (e nell'email di benvenuto).
+- Statuto: il PDF firmato (con verbale e nomi dei soci) è stato sostituito da un PDF impaginato generato dal testo integrale (Art. 1–23) trascritto dalla scansione, con correzioni dei soli refusi OCR; nessun nome di persona. Sorgente /app/docs/statuto/STATUTO.md, generatore /app/docs/statuto/build_statuto_pdf.py, output frontend/public/docs/statuto-aspcmt-giguiya.pdf (stesso nome, link invariati).
+
 ## Backlog
 - P0: Cliente: configurare Resend (dominio giguiya.it su Aruba + chiave su Render) e fare Save to GitHub.
 - P0: Ricevere dal cliente gli importi reali di iscrizione e quota annuale (ora "xx").

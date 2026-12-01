@@ -153,21 +153,14 @@
       <div class="mem-copy">
         <span class="overline">Tesseramento</span>
         <h2 class="h2 mt-2">Diventa parte di <span class="gold-text">Giguiya.</span></h2>
-        <p class="lead mt-3">Sostieni le attività dell'associazione, partecipa alla vita sociale e ricevi la tua tessera associativa.</p>
-        <a routerLink="/diventa-socio" class="btn btn-gold mt-4" data-testid="home-membership-button">Richiedi l'iscrizione <lucide-icon [img]="i.ArrowRight" [size]="16" /></a>
+        <p class="lead mt-3">Vuoi diventare socio o avere maggiori informazioni sul tesseramento? Inviaci una richiesta: ti risponderemo con tutti i dettagli.</p>
+        <a routerLink="/diventa-socio" class="btn btn-gold mt-4" data-testid="home-membership-button">Invia una richiesta <lucide-icon [img]="i.ArrowRight" [size]="16" /></a>
       </div>
-      <div class="prices">
-        <div class="price">
-          <span class="label">Iscrizione</span>
-          <span class="stat-number">{{ site.enrollmentFee }} €</span>
-          <span class="dim">una tantum</span>
-        </div>
-        <div class="price">
-          <span class="label">Quota associativa</span>
-          <span class="stat-number">{{ site.annualFee }} €</span>
-          <span class="dim">all'anno</span>
-        </div>
-      </div>
+      <ol class="steps" data-testid="home-membership-steps">
+        <li class="step"><span class="step-n">01</span><span>Compila la richiesta online</span></li>
+        <li class="step"><span class="step-n">02</span><span>Ti contattiamo con tutte le informazioni</span></li>
+        <li class="step"><span class="step-n">03</span><span>Ricevi la tua tessera associativa</span></li>
+      </ol>
     </div>
   </div>
 </section>
